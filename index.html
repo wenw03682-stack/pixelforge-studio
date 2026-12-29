@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PixelForge AI Studio</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d18;color:#fff;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:20px;background:#111a2b;
+ display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #26334a;
+}
+.logo{font-size:23px;font-weight:bold;color:#16e6b0}
+.logo span{color:#fff}
+header small{color:#9aa9c0}
+.container{padding:18px;max-width:850px;margin:auto}
+.hero{
+ padding:25px 20px;border-radius:18px;
+ background:linear-gradient(135deg,#172d4d,#183d46);
+ margin-bottom:22px;
+}
+.hero h1{font-size:27px;margin:0 0 10px}
+.hero p{color:#b9c8d8;line-height:1.6}
+.badge{color:#17e6b1;font-size:12px}
+h2{font-size:19px}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.card{
+ background:#121c2e;border:1px solid #293750;
+ padding:17px;border-radius:15px;
+ cursor:pointer;min-height:115px;
+}
+.card:active{border-color:#12dfaa}
+.icon{font-size:28px}
+.card h3{font-size:14px;margin:12px 0 5px}
+.card p{font-size:11px;color:#9eacc0;margin:0}
+.panel{
+ background:#121c2e;padding:18px;
+ border-radius:16px;margin-top:22px;
+ border:1px solid #293750;
+}
+label{display:block;margin:15px 0 8px;font-size:13px}
+input[type=file]{
+ width:100%;padding:13px;
+ background:#202d42;color:#fff;
+ border-radius:9px;
+}
+button{
+ border:0;border-radius:10px;padding:14px;
+ background:#11dca5;color:#061c19;
+ font-weight:bold;width:100%;margin-top:14px;
+ font-size:14px;
+}
+button.secondary{
+ background:#263750;color:white;
+}
+.preview{
+ width:100%;max-height:300px;
+ object-fit:contain;margin-top:12px;
+ border-radius:10px;display:none;
+}
+#videoPreview{width:100%;display:none;margin-top:12px}
+textarea{
+ width:100%;background:#202d42;
+ color:white;border:1px solid #34445d;
+ border-radius:10px;padding:13px;
+ min-height:90px;resize:vertical;
+}
+.tabs{
+ display:flex;gap:8px;overflow-x:auto;
+ margin:20px 0;
+}
+.tab{
+ white-space:nowrap;background:#202d42;
+ color:white;padding:11px 15px;
+ border-radius:9px;border:0;width:auto;
+ margin:0;
+}
+.tab.active{background:#11dca5;color:#071b18}
+.section{display:none}
+.section.active{display:block}
+footer{
+ text-align:center;padding:30px;
+ color:#8290a5;font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">PIXEL<span>FORGE</span> AI</div>
+ <small>STUDIO PRO</small>
+</header>
+
+<div class="container">
+
+<div class="hero">
+ <div class="badge">✦ AI CREATIVE WORKSPACE</div>
+ <h1>Welcome to PixelForge</h1>
+ <p>Studio kreatif AI untuk membuat, mengedit,
+ dan mengembangkan karya visual kamu.</p>
+</div>
+
+<h2>Creative Tools</h2>
+
+<div class="grid">
+ <div class="card" onclick="show('image')">
+  <div class="icon">🎨</div>
+  <h3>AI Image Generator</h3>
+  <p>Buat gambar dari teks</p>
+ </div>
+
+ <div class="card" onclick="show('photo')">
+  <div class="icon">🔄</div>
+  <h3>Photo FaceSwap</h3>
+  <p>Pertukaran wajah foto</p>
+ </div>
+
+ <div class="card" onclick="show('video')">
+  <div class="icon">🎬</div>
+  <h3>Video FaceSwap</h3>
+  <p>Pertukaran wajah video</p>
+ </div>
+
+ <div class="card" onclick="show('motion')">
+  <div class="icon">🎥</div>
+  <h3>Image to Video</h3>
+  <p>Animasi foto menjadi video</p>
+ </div>
+
+ <div class="card" onclick="show('textvideo')">
+  <div class="icon">📝</div>
+  <h3>Text to Video</h3>
+  <p>Buat video dari deskripsi</p>
+ </div>
+
+ <div class="card" onclick="show('enhance')">
+  <div class="icon">✨</div>
+  <h3>Photo Enhancer</h3>
+  <p>Tingkatkan kualitas foto</p>
+ </div>
+</div>
+
+<div class="tabs">
+ <button class="tab active" onclick="show('image')">Image AI</button>
+ <button class="tab" onclick="show('photo')">FaceSwap Foto</button>
+ <button class="tab" onclick="show('video')">FaceSwap Video</button>
+</div>
+
+<div class="panel section active" id="image">
+ <h2>🎨 AI Image Generator</h2>
+ <label>Deskripsikan gambar</label>
+ <textarea placeholder="Contoh: A beautiful cinematic portrait..."></textarea>
+ <button onclick="coming()">Generate Image</button>
+</div>
+
+<div class="panel section" id="photo">
+ <h2>🔄 Photo FaceSwap</h2>
+
+ <label>1. Foto wajah sumber</label>
+ <input type="file" accept="image/*" onchange="preview(this,'p1')">
+ <img id="p1" class="preview">
+
+ <label>2. Foto tujuan</label>
+ <input type="file" accept="image/*" onchange="preview(this,'p2')">
+ <img id="p2" class="preview">
+
+ <button onclick="coming()">Proses FaceSwap</button>
+</div>
+
+<div class="panel section" id="video">
+ <h2>🎬 Video FaceSwap</h2>
+
+ <label>1. Foto wajah sumber</label>
+ <input type="file" accept="image/*" onchange="preview(this,'v1')">
+ <img id="v1" class="preview">
+
+ <label>2. Pilih video tujuan</label>
+ <input type="file" accept="video/*" onchange="videoFile(this)">
+ <video id="videoPreview" controls></video>
+
+ <button onclick="coming()">Proses Video FaceSwap</button>
+</div>
+
+<div class="panel section" id="motion">
+ <h2>🎥 Image to Video</h2>
+ <label>Upload gambar</label>
+ <input type="file" accept="image/*" onchange="preview(this,'m1')">
+ <img id="m1" class="preview">
+ <label>Deskripsi gerakan</label>
+ <textarea placeholder="Jelaskan gerakan yang diinginkan..."></textarea>
+ <button onclick="coming()">Generate Video</button>
+</div>
+
+<div class="panel section" id="textvideo">
+ <h2>📝 Text to Video</h2>
+ <label>Deskripsi video</label>
+ <textarea placeholder="Tuliskan cerita atau adegan video..."></textarea>
+ <button onclick="coming()">Generate Video</button>
+</div>
+
+<div class="panel section" id="enhance">
+ <h2>✨ Photo Enhancer</h2>
+ <label>Upload foto</label>
+ <input type="file" accept="image/*" onchange="preview(this,'e1')">
+ <img id="e1" class="preview">
+ <button onclick="coming()">Enhance Photo</button>
+</div>
+
+</div>
+
+<footer>
+ PixelForge AI Studio © 2026<br>
+ Creative Technology Workspace
+</footer>
+
+<script>
+function show(id){
+ document.querySelectorAll('.section')
+ .forEach(x=>x.classList.remove('active'));
+
+ document.querySelectorAll('.tab')
+ .forEach(x=>x.classList.remove('active'));
+
+ document.getElementById(id).classList.add('active');
+}
+
+function preview(input,id){
+ if(input.files && input.files[0]){
+  const img=document.getElementById(id);
+  img.src=URL.createObjectURL(input.files[0]);
+  img.style.display='block';
+ }
+}
+
+function videoFile(input){
+ if(input.files && input.files[0]){
+  const v=document.getElementById('videoPreview');
+  v.src=URL.createObjectURL(input.files[0]);
+  v.style.display='block';
+ }
+}
+
+function coming(){
+ alert('Fitur ini menunggu koneksi API AI Backend PixelForge.');
+}
+</script>
+
+</body>
+</html>
